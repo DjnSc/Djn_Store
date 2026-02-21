@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Djn Store - من نحن</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&family=Tajawal:wght@400;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── About Page Styles ── */
+        .about-hero {
+            position: relative;
+            padding-top: 140px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Watermark Logo */
+        .about-logo-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(520px, 80vw);
+            height: min(520px, 80vw);
+            background-image: url('https://cdn.discordapp.com/attachments/1472836066527543409/1474849039781728288/7BFD6122-3030-41F4-9B0A-801A65A4D012.jpg?ex=699b57b4&is=699a0634&hm=fed9738ade7d87264f665582efd7976f1054ed6b8abc2cddc8fd4297755c27f7&');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .about-container {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* Page Title */
+        .about-page-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 900;
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .about-page-title .highlight {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: 50px;
+        }
+
+        /* Logo Card in center */
+        .logo-showcase {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-showcase img {
+            width: min(180px, 40vw);
+            height: min(180px, 40vw);
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid rgba(176, 38, 255, 0.5);
+            box-shadow: 0 0 40px rgba(176, 38, 255, 0.3), 0 0 80px rgba(0, 225, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px;
+        }
+
+        /* Story Cards */
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 35px);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-main);
+            border-radius: 0 20px 20px 0;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card-heading {
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: var(--glow-blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            line-height: 1.9;
+        }
+
+        .card-text .hl {
+            color: var(--neon-blue);
+            font-weight: 700;
+        }
+
+        .card-text .hl-purple {
+            color: var(--neon-purple);
+            font-weight: 700;
+        }
+
+        /* Why Djn card */
+        .why-card {
+            background: linear-gradient(135deg, rgba(176, 38, 255, 0.1), rgba(0, 225, 255, 0.05));
+            border-color: rgba(176, 38, 255, 0.25);
+        }
+
+        /* CTA */
+        .about-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .about-cta p {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 3vw, 1.15rem);
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-main);
+            color: white;
+            padding: clamp(12px, 2vw, 16px) clamp(24px, 4vw, 36px);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(176, 38, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(176, 38, 255, 0.6);
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 600px) {
+            .about-hero {
+                padding-top: 110px;
+                padding-bottom: 50px;
+            }
+
+            .about-card::before {
+                width: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Watermark BG Logo -->
+    <div class="about-logo-bg"></div>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="../index.html">Djn <span class="neon-text">Store</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="#" class="active">من نحن</a></li>
+                    <li><a href="mm2.html">MM2</a></li>
+                    <li><a href="adopt-me.html">Adopt Me</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="https://discord.gg/VFC2rStSQG" target="_blank" class="discord-btn">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="container about-container">
+
+            <a href="../index.html" class="back-link">
+                <i class="fa-solid fa-arrow-right"></i> الرئيسية
+            </a>
+
+            <!-- Logo -->
+            <div class="logo-showcase">
+                <img src="https://cdn.discordapp.com/attachments/1472836066527543409/1474849039781728288/7BFD6122-3030-41F4-9B0A-801A65A4D012.jpg?ex=699b57b4&is=699a0634&hm=fed9738ade7d87264f665582efd7976f1054ed6b8abc2cddc8fd4297755c27f7&"
+                    alt="Djn Store Logo">
+            </div>
+
+            <!-- Page Title -->
+            <h1 class="about-page-title">من نحن؟ <span class="highlight">القصة وما فيها</span> </h1>
+            <p class="about-subtitle">حياك الله في عالم <strong>Djn</strong> — المكان اللي بدأ بحلم وشغف</p>
+
+            <!-- Card 1: الحكاية -->
+            <div class="about-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-fire"></i> البداية من الصفر
+                </div>
+                <p class="card-text">
+                    القصة بدأت من الصفر، كنا مجرد لاعبين نحب نطور ونعدل. ومن هنا طلعت فكرة
+                    <span class="hl">"سكربتات Djn"</span>
+                    اللي هزت الساحة — وتعرفوننا زين بسكربت
+                    <span class="hl">Djn MM2</span>
+                    وغيره من الأدوات والسكربتات اللي صممناها عشان نعطيكم
+                    <span class="hl-purple">أفضل تجربة لعب</span>
+                    وأقوى هيبة في المابات.
+                </p>
+            </div>
+
+            <!-- Card 2: الفكرة -->
+            <div class="about-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-lightbulb"></i> من وين جت فكرة المتجر؟
+                </div>
+                <p class="card-text">
+                    مع الوقت، كبرت طموحاتنا وشفنا إن اللاعبين العرب يعانون عشان يلقون
+                    <span class="hl">أسلحة MM2</span> أو
+                    <span class="hl">ايتمات روبلوكس</span>
+                    بأسعار منطقية وبدون ما ينضحك عليهم في مواقع أجنبية معقدة.
+                    <br><br>
+                    ومن هنا جت الفكرة.. <span class="hl-purple">ليش ما نسوي متجرنا الخاص؟</span>
+                </p>
+            </div>
+
+            <!-- Card 3: ما نوفره -->
+            <div class="about-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-store"></i> وش نوفر لكم؟
+                </div>
+                <p class="card-text">
+                    قررنا نفتح هذا المتجر عشان نوفر لكم كل اللي تحتاجونه من منتجات:
+                    <br><br>
+                    <span class="hl">MM2</span> &nbsp;·&nbsp;
+                    <span class="hl">Adopt Me</span> &nbsp;·&nbsp;
+                    <span class="hl">Brainrot</span> &nbsp;·&nbsp;
+                    <span class="hl">Blox Fruits</span> &nbsp;·&nbsp;
+                    <span class="hl">حسابات</span> &nbsp;·&nbsp;
+                    <span class="hl">والمزيد...</span>
+                    <br><br>
+                    وبـ<span class="hl-purple">أرخص الأسعار في السوق</span>. هدفنا مو بس البيع — هدفنا نبني
+                    مجتمع <span class="hl">"هوامير"</span> يجمعنا في الديسكورد، ونوفر لكم
+                    <span class="hl-purple">الأمان والمصداقية</span> اللي تدورونها.
+                </p>
+            </div>
+
+            <!-- Card 4: Why Djn -->
+            <div class="about-card why-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-crown"></i> ليه Djn؟
+                </div>
+                <p class="card-text">
+                    لأننا <span class="hl">عيال اللعبة وفاهمينها</span>، وبدينا منكم وإليكم.
+                    كل قطعة نبيعها نضمن لك وصولها
+                    <span class="hl-purple">بأسرع وقت وأكثر أمان</span>.
+                    <br><br>
+                    حياك في عائلتنا في الديسكورد، وخلنا نضبطك بأقوى الايتمات ! <span
+                        style="font-size:1.2rem">🚀🇸🇦</span>
+                </p>
+            </div>
+
+            <!-- CTA -->
+            <div class="about-cta">
+                <p>جاهز تنضم؟ سيرفرنا يناديك 👇</p>
+                <a href="https://discord.gg/VFC2rStSQG" target="_blank" class="cta-btn">
+                    <i class="fa-brands fa-discord"></i> انضم للسيرفر الآن
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Djn Store. جميع الحقوق محفوظة.</p>
+            <div class="social-links">
+                <a href="https://discord.gg/VFC2rStSQG" target="_blank"><i class="fa-brands fa-discord"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.querySelector('.main-nav');
+        if (mobileMenuBtn && mainNav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuBtn.classList.toggle('active');
+                mainNav.classList.toggle('open');
+            });
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuBtn.classList.remove('active');
+                    mainNav.classList.remove('open');
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>

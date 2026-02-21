@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Djn Store - تفاصيل المنتج</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&family=Tajawal:wght@400;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-details-page {
+            padding-top: 120px;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--neon-blue);
+        }
+
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .detail-image {
+            flex: 1;
+            min-height: 350px;
+            position: relative;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .detail-info {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detail-name {
+            font-family: var(--font-heading);
+            color: var(--text-main);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-price {
+            color: var(--neon-blue);
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: var(--glow-blue);
+        }
+
+        .detail-description {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .detail-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .spec-item i {
+            color: var(--neon-purple);
+            width: 20px;
+            text-align: center;
+        }
+
+        .detail-buy-btn {
+            background: var(--gradient-main);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 15px rgba(176, 38, 255, 0.4);
+            text-decoration: none;
+        }
+
+        .detail-buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(176, 38, 255, 0.6);
+        }
+
+        .delivery-section {
+            margin: 22px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 20px 22px;
+        }
+
+        .delivery-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: var(--glow-blue);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid rgba(0, 225, 255, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .delivery-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .delivery-step i {
+            color: var(--neon-purple);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .highlight-word {
+            color: var(--neon-blue);
+            font-weight: 700;
+        }
+
+        .no-refund-notice {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 60, 60, 0.08);
+            border: 1px solid rgba(255, 60, 60, 0.25);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 14px;
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .no-refund-notice i {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Responsive - Mobile */
+        @media (max-width: 768px) {
+            .product-details-page {
+                padding-top: 100px;
+                padding-bottom: 30px;
+            }
+
+            .detail-container {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+
+            .detail-image {
+                min-height: 220px;
+                max-height: 280px;
+            }
+
+            .detail-info {
+                padding: 20px;
+            }
+
+            .detail-name {
+                font-size: 1.4rem;
+                margin-bottom: 10px;
+            }
+
+            .detail-price {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .detail-description {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+            }
+
+            .spec-item {
+                font-size: 0.85rem;
+            }
+
+            .detail-buy-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .back-link {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="../index.html">Djn <span class="neon-text">Store</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="mm2.html">MM2</a></li>
+                    <li><a href="adopt-me.html">Adopt Me</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="https://discord.gg/VFC2rStSQG" target="_blank" class="discord-btn"><i
+                        class="fa-brands fa-discord"></i></a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="product-details-page">
+        <div class="container">
+            <a href="javascript:history.back()" class="back-link">
+                <i class="fa-solid fa-arrow-right"></i> رجوع
+            </a>
+
+            <div class="detail-container">
+                <div class="detail-image">
+                    <img id="productImg" src="" alt="">
+                </div>
+
+                <div class="detail-info">
+                    <h1 class="detail-name" id="productName"></h1>
+                    <p class="detail-price" id="productPrice"></p>
+
+                    <p class="detail-description" id="productDesc"></p>
+
+                    <!-- Delivery Info Section -->
+                    <div class="delivery-section">
+                        <div class="delivery-title">
+                            <i class="fa-solid fa-truck-fast"></i> طريقة الاستلام
+                        </div>
+                        <div class="delivery-step">
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span>قم بإرسال <span class="highlight-word">اسم الحساب</span> الخاص بك في <span
+                                    class="highlight-word">تذكرة الشراء</span> الخاصة بك في سيرفرنا ديسكورد.</span>
+                        </div>
+                        <div class="delivery-step">
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span>مدة التسليم <span class="highlight-word">5 دقائق</span> الى <span
+                                    class="highlight-word">24 ساعة</span> كحد أقصى — في حال لم تستلم خلال 24 ساعة سيتم
+                                تسليمك الطلب <span class="highlight-word">مجاناً</span>.</span>
+                        </div>
+                        <div class="no-refund-notice">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            هذا المنتج لا يُرد ولا يُستبدل
+                        </div>
+                    </div>
+
+                    <div class="detail-specs">
+                        <div class="spec-item">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span id="productGame">اللعبة: غير محدد</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>التسليم: فوري عبر التبادل</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>ضمان: مضمون 100%</span>
+                        </div>
+                    </div>
+
+                    <a href="https://discord.gg/VFC2rStSQG" target="_blank" class="detail-buy-btn">
+                        <i class="fa-brands fa-discord"></i> شراء عبر Discord
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Toggle
+        (function () {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.querySelector('.main-nav');
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenuBtn.classList.toggle('active');
+                    mainNav.classList.toggle('open');
+                });
+                mainNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenuBtn.classList.remove('active');
+                        mainNav.classList.remove('open');
+                    });
+                });
+            }
+        })();
+
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name') || 'منتج غير معروف';
+        const price = params.get('price') || '0 ر.س';
+        const img = params.get('img') || '';
+        const game = params.get('game') || '';
+
+        document.getElementById('productImg').src = img;
+        document.getElementById('productImg').alt = name;
+        document.getElementById('productName').textContent = name;
+        document.getElementById('productPrice').textContent = price;
+        document.title = 'Djn Store - ' + name;
+
+        // Set game name
+        const gameNames = {
+            'mm2': 'اللعبة: Murder Mystery 2',
+            'adopt-me': 'اللعبة: Adopt Me',
+            'others': 'اللعبة: أخرى'
+        };
+        document.getElementById('productGame').textContent = gameNames[game] || 'اللعبة: Roblox';
+
+        // Set description
+        const descriptions = {
+            'mm2': 'هذا المنتج من أفضل الآيتمات في لعبة MM2. يتميز بتصميمه الفريد وندرته العالية. التسليم فوري عبر التبادل داخل اللعبة.',
+            'adopt-me': 'منتج مميز من لعبة Adopt Me! احصل عليه الآن واستمتع بتجربة لعب فريدة. التسليم فوري عبر التبادل.',
+            'others': 'منتج مميز ونادر. التسليم فوري ومضمون عبر التبادل داخل اللعبة.'
+        };
+        document.getElementById('productDesc').textContent = descriptions[game] || 'منتج مميز من متجر Djn Store. التسليم فوري ومضمون.';
+    </script>
+</body>
+
+</html>

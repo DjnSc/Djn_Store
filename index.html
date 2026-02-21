@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Djn Store - متجر الكتالوج الفخم</title>
+
+    <!-- Google Fonts: Cairo, Montserrat and Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&family=Tajawal:wght@400;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">Djn <span class="neon-text">Store</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">الرئيسية</a></li>
+                    <li><a href="pages/about.html">من نحن</a></li>
+                    <li><a href="#sections">الأقسام</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://discord.gg/VFC2rStSQG" target="_blank" class="discord-btn" title="Join our Discord">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Banners) -->
+    <section class="hero-section" id="sections">
+        <div class="container">
+            <h1 class="section-title">اختر <span class="highlight">لعبتك</span></h1>
+
+            <div class="banners-grid">
+                <!-- Banner 1: MM2 -->
+                <a href="pages/mm2.html" class="banner-card" data-tilt>
+                    <div class="banner-bg"
+                        style="background-image: url('https://tr.rbxcdn.com/180DAY-43b8c5238a32aaed2cbd1a5e0826919f/500/280/Image/Jpeg/noFilter');">
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h2>MM2</h2>
+                        <p>تصفح أندر السكاكين والمسدسات</p>
+                    </div>
+                </a>
+
+                <!-- Banner 2: Adopt Me -->
+                <a href="pages/adopt-me.html" class="banner-card" data-tilt>
+                    <div class="banner-bg"
+                        style="background-image: url('https://tr.rbxcdn.com/180DAY-1b2ce3f49cd12eb6626b9a21420baadd/768/432/Image/Webp/noFilter');">
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h2>Adopt Me</h2>
+                        <p>احصل على حيوانات أحلامك الآن</p>
+                    </div>
+                </a>
+
+                <!-- Banner 3: Others -->
+                <a href="pages/others.html" class="banner-card" data-tilt>
+                    <div class="banner-bg"
+                        style="background-image: url('https://api.duniagames.co.id/optimize-image?url=https%3A%2F%2Fapi.duniagames.co.id%2Fapi%2Fcontent%2Fupload%2Ffile%2F15990836791756955543.jpg&format=webp&width=736&signature=21255dfa9acc9e15bb011bf46702747cc8bc866bc3cdbe2f3349a4bd43ca235f');">
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h2>مابات أخرى</h2>
+                        <p>منتجات متنوعة لألعاب مختلفة</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Djn Store. جميع الحقوق محفوظة.</p>
+            <div class="social-links">
+                <a href="https://discord.gg/VFC2rStSQG" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".banner-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+        });
+    </script>
+</body>
+
+</html>
